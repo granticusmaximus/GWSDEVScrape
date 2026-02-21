@@ -1,0 +1,20 @@
+{
+  "name": "gws-devto-scraper",
+  "version": "1.0.0",
+  "description": "Full-stack app to scrape Dev.TO articles and send daily email summaries",
+  "private": true,
+  "scripts": {
+    "client": "cd client && npm run dev",
+    "server": "cd server && npm start",
+    "server:auto": "bash ./scripts/start-server-if-needed.sh",
+    "server:dev": "cd server && npm run dev",
+    "dev": "concurrently \"npm run server:auto\" \"npm run client\"",
+    "dev:test": "concurrently \"npm run server:dev\" \"npm run client\"",
+    "send": "bash ./scripts/send.sh",
+    "email:send": "bash ./scripts/send-articles-email.sh",
+    "install-all": "npm install && cd client && npm install && cd ../server && npm install"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
